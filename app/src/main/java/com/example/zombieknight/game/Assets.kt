@@ -25,10 +25,20 @@ fun interface SoundLoader {
 
 class StubSound : Sound {
     private var started = false
-    override fun play() { started = true }
-    override fun stop() { started = false }
+    override fun play() {
+        started = true
+    }
+
+    override fun stop() {
+        started = false
+    }
+
     override fun pause() {}
-    override fun resume() { started = true }
+    override fun resume() {
+        started = true
+    }
+
+
     override val playing get() = started
 }
 

@@ -5,14 +5,18 @@ class Portal (
     color: String
 ) : Entity(size=Vec2(x=72f, y=72f)) {
 
+    private val frames= loadTiles("portals/$color", count= 22)
+
+
+
     init{
-        currentSprite = 0F
-        showTexture("")
+        currentSprite = frames.indices.random().toFloat()
+        showTexture(frames[currentSprite.toInt()])
         setBottomLeft(pos)
     }
 
     fun update(){
-
+        animate(frames, speed= 0.2f)
     }
 
 }
